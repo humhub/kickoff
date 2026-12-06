@@ -27,9 +27,9 @@ $gameLinkFor = fn(int $p): string => Url::to([
             <div class="card-title-line">
                 <div class="card-title"><?= Html::encode($competition->name) ?></div>
                 <?php if ($competition->isTest()): ?>
-                    <span class="badge bg-warning text-dark">TEST</span>
+                    <span class="badge badge-warning">TEST</span>
                 <?php endif; ?>
-                <span class="badge bg-secondary"><?= Html::encode(ucfirst($competition->status)) ?></span>
+                <span class="badge"><?= Html::encode(ucfirst($competition->status)) ?></span>
             </div>
         </div>
         <div class="card-header-actions">
@@ -182,7 +182,7 @@ $gameLinkFor = fn(int $p): string => Url::to([
                         </td>
                         <td><?= Html::encode($g->awayTeam ? $g->awayTeam->getDisplayName() : '?') ?></td>
                         <td>
-                            <span class="badge bg-secondary"><?= Html::encode($g->status) ?></span>
+                            <span class="badge"><?= Html::encode($g->status) ?></span>
                         </td>
                     </tr>
                 <?php endforeach; ?>

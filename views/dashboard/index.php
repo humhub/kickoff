@@ -26,7 +26,7 @@ use yii\helpers\Url;
                     <a class="list-group-item" href="<?= Url::to(['/kickoff/competition/view', 'slug' => $c->slug]) ?>">
                         <strong><?= Html::encode($c->name) ?></strong>
                         <?php if ($c->isTest()): ?>
-                            <span class="badge bg-warning text-dark">TEST</span>
+                            <span class="badge badge-warning">TEST</span>
                         <?php endif; ?>
                         <span class="text-muted ms-2">
                             <?= Html::encode($c->starts_at ? substr($c->starts_at, 0, 10) : '') ?>

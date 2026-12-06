@@ -139,7 +139,7 @@ $linkFor = function (int $p) use ($competition, $selectedMatchdayId): string {
                         <?php if ($showBonusColumn): ?>
                             <td class="text-end">
                                 <?php if (!empty($row['bonus'])): ?>
-                                    <span class="badge bg-success-subtle text-success">+<?= (int) $row['bonus'] ?></span>
+                                    <span class="badge badge-success">+<?= (int) $row['bonus'] ?></span>
                                 <?php else: ?>
                                     <span class="text-muted">—</span>
                                 <?php endif; ?>

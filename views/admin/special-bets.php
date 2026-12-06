@@ -61,7 +61,7 @@ $registry = Module::instance()->getSpecialBetTypeRegistry();
                         <td><?= Html::encode($bet->deadline_at) ?></td>
                         <td>
                             <?php if ($bet->isResolved()): ?>
-                                <span class="badge bg-success">
+                                <span class="badge badge-success">
                                     <?= Html::encode((string) $bet->resolved_value) ?>
                                 </span>
                             <?php else: ?>

@@ -146,7 +146,7 @@ JS); ?>
                         <td>
                             <?= Html::a(Html::encode($c->name), Url::to(['view', 'id' => $c->id])) ?>
                             <?php if ($c->isTest()): ?>
-                                <span class="badge bg-warning text-dark">TEST</span>
+                                <span class="badge badge-warning">TEST</span>
                             <?php endif; ?>
                         </td>
                         <td class="text-center">
@@ -160,7 +160,7 @@ JS); ?>
                         </td>
                         <td><?= Html::encode(ucfirst($c->type)) ?></td>
                         <td>
-                            <span class="badge bg-secondary"><?= Html::encode(ucfirst($c->status)) ?></span>
+                            <span class="badge"><?= Html::encode(ucfirst($c->status)) ?></span>
                         </td>
                         <td><code><?= Html::encode($c->data_source) ?></code></td>
                         <td>
