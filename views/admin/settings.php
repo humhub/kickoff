@@ -1,5 +1,6 @@
 <?php
 
+use humhub\modules\kickoff\Module;
 use humhub\widgets\bootstrap\Button;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -10,11 +11,13 @@ use yii\helpers\Url;
 <div class="card content-card">
     <div class="card-header">
         <div class="card-title"><?= Yii::t('KickoffModule.base', 'Kickoff settings') ?></div>
-        <div class="card-header-actions">
-            <?= Button::light(Yii::t('KickoffModule.base', 'Back to list'))
-                ->link(Url::to(['index']))
-                ->cssClass('btn-sm') ?>
-        </div>
+        <?php if (Module::canManage()) : ?>
+            <div class="card-header-actions">
+                <?= Button::light(Yii::t('KickoffModule.base', 'Back to list'))
+                    ->link(Url::to(['index']))
+                    ->cssClass('btn-sm') ?>
+            </div>
+        <?php endif ?>
     </div>
     <div class="card-body">
 
