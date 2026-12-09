@@ -3,6 +3,7 @@
 namespace humhub\modules\kickoff\controllers;
 
 use humhub\modules\admin\components\Controller;
+use humhub\modules\admin\permissions\ManageSettings;
 use humhub\modules\kickoff\adapters\FootballDataOrgAdapter;
 use humhub\modules\kickoff\adapters\HumHubApiAdapter;
 use humhub\modules\kickoff\adapters\SyncReport;
@@ -34,15 +35,14 @@ class AdminController extends Controller
     }
 
     /**
-     * Gate the whole admin area on ManageKickoff instead of the core
-     * ManageSettings default, so the "Kickoff admin" group manages the module
-     * without needing full site-admin rights. Site admins still pass via the
-     * permission validator's built-in admin bypass.
+     * Kickoff administrators can manage competitions and edit settings.
+     * Site settings administrators can access the settings page from Configure.
      */
     protected function getAccessRules()
     {
         return [
             ['permission' => ManageKickoff::class],
+            ['permission' => ManageSettings::class, 'actions' => ['settings']],
         ];
     }
 
