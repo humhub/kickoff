@@ -33,7 +33,7 @@ class Module extends \humhub\components\Module
 
     public function getConfigUrl()
     {
-        return Url::to(['/kickoff/admin']);
+        return Url::to(['/kickoff/admin/settings']);
     }
 
     /**

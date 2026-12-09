@@ -1,5 +1,6 @@
 <?php
 
+use humhub\modules\kickoff\Module;
 use humhub\widgets\bootstrap\Button;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -10,9 +11,11 @@ use yii\helpers\Url;
 <div class="panel panel-default">
     <div class="panel-heading">
         <?= Yii::t('KickoffModule.base', 'Kickoff settings') ?>
-        <?= Button::light(Yii::t('KickoffModule.base', 'Back to list'))
-            ->link(Url::to(['index']))
-            ->cssClass('btn-sm float-end') ?>
+        <?php if (Module::canManage()) : ?>
+            <?= Button::light(Yii::t('KickoffModule.base', 'Back to list'))
+                ->link(Url::to(['index']))
+                ->cssClass('btn-sm float-end') ?>
+        <?php endif ?>
     </div>
     <div class="panel-body">
 

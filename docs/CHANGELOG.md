@@ -4,6 +4,7 @@ Changelog
 1.0.17 (Unreleased)
 -------------------
 - Fix #71: Draft competitions visible and tips accepted when inactive; XSS in the info page; Disabled users shown in results; Missing competition form validation
+- Fix #73: Open module settings from Configure for users with the Manage Settings permission
 
 1.0.16 (June 30, 2026)
 ----------------------
