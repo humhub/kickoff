@@ -390,7 +390,7 @@ class CompetitionController extends Controller
         $page = max(1, (int) $page);
 
         $baseTipQuery = Tip::find()
-            ->joinWith(['game' => function ($q) use ($competition) {
+            ->joinWith(['game' => function ($q) use ($competition): void {
                 $q->andWhere(['kickoff_game.competition_id' => $competition->id]);
             }])
             ->andWhere(['user_id' => $targetUserId])
@@ -416,7 +416,7 @@ class CompetitionController extends Controller
         // Weltmeister/group-winner tip — the view filters by points in PHP, but
         // defense in depth says filter at the source.
         $specialBetTips = SpecialBetTip::find()
-            ->joinWith(['specialBet' => function ($q) use ($competition) {
+            ->joinWith(['specialBet' => function ($q) use ($competition): void {
                 $q->andWhere(['kickoff_special_bet.competition_id' => $competition->id]);
             }])
             ->andWhere(['user_id' => $targetUserId])

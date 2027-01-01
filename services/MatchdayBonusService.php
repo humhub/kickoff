@@ -33,8 +33,8 @@ class MatchdayBonusService
 {
     public const BUCKET_BONUS = 'bonus';
 
-    private Competition $competition;
-    private int $bonusPoints;
+    private readonly Competition $competition;
+    private readonly int $bonusPoints;
 
     public function __construct(Competition $competition)
     {
