@@ -166,7 +166,7 @@ class Competition extends ActiveRecord
      */
     public function validateDate($attribute): void
     {
-        $value = $this->$attribute;
+        $value = $this->{$attribute};
         if ($value === null || $this->hasErrors($attribute)) {
             return;
         }
@@ -194,9 +194,9 @@ class Competition extends ActiveRecord
 
     public function validateDataSourceConfig($attribute): void
     {
-        $value = $this->$attribute;
+        $value = $this->{$attribute};
         if ($value === null || trim((string) $value) === '') {
-            $this->$attribute = null;
+            $this->{$attribute} = null;
             return;
         }
         $decoded = json_decode((string) $value, true);
